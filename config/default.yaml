@@ -1,0 +1,101 @@
+# Default pipeline configuration for MV2026
+
+search_api: "tavily"
+top_k: 5
+
+# LLM model assignments for each role
+planner_model:
+  provider: "anthropic"
+  model: "claude-sonnet-4-20250514"
+  temperature: 0.0
+  max_tokens: 4096
+
+researcher_model:
+  provider: "anthropic"
+  model: "claude-sonnet-4-20250514"
+  temperature: 0.0
+  max_tokens: 4096
+
+# Three debater models (different providers)
+debater_models:
+  - provider: "anthropic"
+    model: "claude-sonnet-4-20250514"
+    temperature: 0.5
+    max_tokens: 2048
+  - provider: "openai"
+    model: "gpt-4o"
+    temperature: 0.5
+    max_tokens: 2048
+  - provider: "google"
+    model: "gemini-2.5-flash"
+    temperature: 0.5
+    max_tokens: 2048
+
+judge_model:
+  provider: "anthropic"
+  model: "claude-sonnet-4-20250514"
+  temperature: 0.0
+  max_tokens: 1024
+
+escalation_model:
+  provider: "anthropic"
+  model: "claude-opus-4-6"
+  temperature: 0.0
+  max_tokens: 2048
+
+writer_model:
+  provider: "anthropic"
+  model: "claude-sonnet-4-20250514"
+  temperature: 0.3
+  max_tokens: 8192
+
+multimedia_model:
+  provider: "google"
+  model: "gemini-2.5-flash"
+  temperature: 0.0
+  max_tokens: 2048
+
+# A-QBAF parameters
+lambda_weights: [0.25, 0.25, 0.25, 0.25]  # [q_src, q_corr, q_mod, q_rel]
+cr_delta: 0.1  # Clash resolution trigger threshold
+cr_beta: 0.05  # Clash resolution strength adjustment
+uae_low: 0.45  # Uncertainty escalation lower bound
+uae_high: 0.55  # Uncertainty escalation upper bound
+
+# Multimedia processing
+keyframe_method: "scene_detect"  # scene_detect | uniform
+max_keyframes: 10
+
+# Output
+output_dir: "output"
+
+# Google API rate limiting (only affects Google provider calls)
+# Default is permissive — most stages use Anthropic/OpenAI in this config.
+# Override in google_live.yaml for Google-only runs.
+google_rpm: 60
+google_max_concurrent: 5
+
+# Phase-2 external tool flags
+tools:
+  ffprobe: true
+  ocr:
+    enabled: true
+    backend: "paddleocr"   # paddleocr | cloud_vision | tesseract
+  asr:
+    enabled: false
+    backend: "whisper_local"
+    model_size: "base"
+  reverse_image:
+    enabled: true
+    backend: "serpapi_lens"  # serpapi_lens | tineye | bing
+  social_scraper:
+    enabled: true
+    backends: ["yt_dlp", "snscrape"]
+  factcheck:
+    enabled: true
+    backend: "google_factcheck"
+  geocode:
+    enabled: true
+    backend: "nominatim"
+  forensic:
+    enabled: false

@@ -1,0 +1,47 @@
+name: mv2026
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.11
+  - pip
+
+  # System-level (available on conda-forge)
+  - pip:
+    # Core
+    - pydantic>=2.5
+    - pyyaml>=6.0
+    - python-dotenv>=1.0
+
+    # Google Gemini SDK (new google-genai)
+    - google-genai>=1.0
+
+    # LangChain / LangGraph ecosystem
+    - langgraph>=0.2.55
+    - langchain>=0.3
+    - langchain-anthropic>=0.3
+    - langchain-openai>=0.3
+    - langchain-google-genai>=2.0
+
+    # Search tools
+    - tavily-python>=0.5
+    - exa-py>=1.8
+    - duckduckgo-search>=3.0
+    - linkup-sdk>=0.2
+
+    # Multimedia processing
+    - scenedetect[opencv]>=0.6
+    - Pillow>=10.0
+
+    # HTTP & CLI
+    - httpx>=0.24
+    - click>=8.0
+
+    # Dev tools
+    - pytest>=8.0
+    - pytest-asyncio>=0.23
+    - ruff>=0.6
+
+    # Install project in editable mode
+    - -e .
